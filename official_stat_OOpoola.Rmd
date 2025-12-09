@@ -1,0 +1,54 @@
+---
+title: "Support Data Analyst_Interview"
+author: "Oluyinka Opoola"
+date: "2025-12-04"
+output: html_document
+---
+#Question: How would you design an R script to automate monthly production of #official statistics, what tools and methods would you use?
+#Tools: Computer and internet to download Rstudio package
+
+#The RStudio IDE gives you tools for programming
+install.RStudio()
+install.RStudio (installr)
+# setting the working directory
+setwd()
+r pkg("OECD")
+#Read in data
+
+
+#install CRAN packages
+install.packages("sgplot")
+install.packages("dplyr")
+install.packages("gapminder")
+install.packages("ggplot2")
+
+library(sgplot)
+use_sgplot() #add-on to ggplot2; to create SG themed accessible plots.
+library(dplyr)
+library(gapminder)
+library(ggplot2)
+
+#life expectancy data GDP per capita, and population for 142 countries, recorded every five years from 1952 to 2007.
+
+life_exp <-
+  gapminder |>
+  select(year, country, lifeExp) |>
+  filter(country %in% c("United Kingdom", "China"))
+head(life_exp)
+
+#Create line chart
+ggplot(life_exp) +
+geom_line(aes(x = year, y = lifeExp, colour = country))
+
+#using sgplot from ggplot2
+ggplot(life_exp) +
+  geom_line(aes(x = year, y = lifeExp, colour = country)) +
+  theme_sg() +
+  scale_colour_discrete_sg()
+
+
+
+#important links
+#https://github.com/cran-task-views/OfficialStatistics/blob/main/OfficialStatistics.md 
+#https://scotgovanalysis.github.io/sgplot/ 
+#https://github.com/ScotGovAnalysis/sgplot/blob/main/R/scale_discrete_sg.R 
